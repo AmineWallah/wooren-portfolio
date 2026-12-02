@@ -4,7 +4,7 @@ dist/
 # Astro generated types and cache
 .astro/
 
-# Dependencies (this also covers Astro's image cache in node_modules/.astro)
+# Dependencies (also covers Astro's image cache in node_modules/.astro)
 node_modules/
 
 # Logs

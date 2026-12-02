@@ -1,0 +1,31 @@
+[
+  {
+    "id": "site",
+    "artistName": "Wooren",
+    "wallpaper": "../../assets/uploads/miku.png",
+    "backgroundColor": "#8c8378",
+    "headerStyle": "glass",
+    "lightboxBackground": "#ffffff",
+    "navLabels": {
+      "illustration": "Illustration",
+      "characters": "Characters",
+      "sketches": "Sketch & Practice",
+      "story": "Story",
+      "shop": "Shop",
+      "project": "Project",
+      "contact": "About + Contact"
+    },
+    "socials": [
+      {
+        "platform": "x",
+        "url": "https://x.com/"
+      },
+      {
+        "platform": "bluesky",
+        "url": "https://bsky.app/"
+      }
+    ],
+    "seoDescription": "Illustration, sketches and stories by Wooren.",
+    "showCredit": true
+  }
+]

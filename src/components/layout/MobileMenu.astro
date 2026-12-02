@@ -1,0 +1,89 @@
+---
+/**
+ * Mobile-only menu: dark panel with section links + socials, toggled by a "Menu" button below it.
+ * Without JS the panel stays open, so the links are always reachable.
+ */
+import NavBar from './NavBar.astro';
+import SocialLinks from '../social/SocialLinks.astro';
+import type { SectionKey } from '../../config/sections';
+import type { Settings } from '../../lib/settings';
+
+interface Props {
+  settings: Settings;
+  current: SectionKey | null;
+}
+
+const { settings, current } = Astro.props;
+---
+
+<div class="mobile-menu" data-mobile-menu>
+  <div class="mobile-menu__panel" id="mobile-menu-panel" data-mobile-menu-panel>
+    <div class="mobile-menu__inner">
+      <div class="mobile-menu__content">
+        <NavBar labels={settings.navLabels} current={current} variant="mobile" />
+        <SocialLinks socials={settings.socials} artistName={settings.artistName} variant="mobile" />
+      </div>
+    </div>
+  </div>
+  <button
+    class="mobile-menu__toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu-panel"
+    data-mobile-menu-toggle
+  >
+    Menu
+  </button>
+</div>
+
+<script>
+  import '../../scripts/mobile-menu';
+</script>
+
+<style>
+  .mobile-menu__panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    background: var(--color-menu-bg);
+  }
+
+  .mobile-menu__inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .mobile-menu__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .mobile-menu__toggle {
+    display: block;
+    margin-inline: auto;
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-menu);
+    color: var(--color-text-muted);
+  }
+
+  /* With JS: collapsed by default, animated open/close */
+  :global(.js) .mobile-menu__panel {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration-base) var(--ease-out);
+  }
+
+  :global(.js) .mobile-menu[data-open] .mobile-menu__panel {
+    grid-template-rows: 1fr;
+  }
+
+  :global(.no-js) .mobile-menu__toggle {
+    display: none;
+  }
+
+  @media (min-width: 769px) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

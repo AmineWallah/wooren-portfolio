@@ -1,0 +1,57 @@
+---
+import '@fontsource/dosis/300.css';
+import '@fontsource/dosis/400.css';
+import '@fontsource/dosis/500.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/utilities.css';
+
+import Background from '../components/layout/Background.astro';
+import Header from '../components/layout/Header.astro';
+import MobileMenu from '../components/layout/MobileMenu.astro';
+import SiteTitle from '../components/layout/SiteTitle.astro';
+import { getSettings } from '../lib/settings';
+import { withBase } from '../config/site';
+import type { SectionKey } from '../config/sections';
+
+interface Props {
+  /** Page title; the artist name is appended. Omit on the home page. */
+  title?: string;
+  description?: string;
+  /** Section to mark as current in the nav. */
+  current: SectionKey | null;
+}
+
+const { title, description, current } = Astro.props;
+const settings = await getSettings();
+
+const pageTitle = title ? `${title} | ${settings.artistName}` : settings.artistName;
+const pageDescription = description ?? settings.seoDescription;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const themeVars = `--bg-color: ${settings.backgroundColor}; --lightbox-bg: ${settings.lightboxBackground};`;
+---
+
+<!doctype html>
+<html lang="en" class="no-js" style={themeVars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {pageDescription && <meta name="description" content={pageDescription} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+    <Background image={settings.wallpaper} />
+    <MobileMenu settings={settings} current={current} />
+    <Header settings={settings} current={current} />
+    <SiteTitle name={settings.artistName} variant="hero" />
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>

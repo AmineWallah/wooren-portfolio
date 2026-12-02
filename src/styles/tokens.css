@@ -1,0 +1,61 @@
+:root {
+  /* Colors */
+  --color-text: #1a1a1a;
+  --color-text-muted: #6b6b6b;
+  --color-nav: #767676;
+  --color-page-mobile: #ffffff;
+  --color-menu-bg: #111111;
+  --color-menu-text: #b3b3b3;
+  --color-menu-text-hover: #ffffff;
+  --color-backdrop-glass: rgb(255 255 255 / 0.55);
+  --color-backdrop-solid: #ffffff;
+  --color-focus: #2f6feb;
+
+  /* Injected from settings by BaseLayout (fallbacks here) */
+  --bg-color: #d9d4cc;
+  --lightbox-bg: #ffffff;
+
+  /* Typography */
+  --font-display: 'Dosis', system-ui, sans-serif;
+  --font-ui: 'Dosis', system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-menu: 1.75rem;
+  --text-display: clamp(2.75rem, 12vw, 4rem);
+  --text-title-desktop: 2.75rem;
+  --text-nav-desktop: 0.95rem;
+  --tracking-display: 0.06em;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Layout */
+  --content-max: 1400px;
+  --radius: 10px;
+  --icon-size: 1.25rem;
+
+  /* Layers */
+  --z-background: -1;
+  --z-header: 10;
+  --z-lightbox: 100;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

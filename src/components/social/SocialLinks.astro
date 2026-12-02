@@ -1,0 +1,84 @@
+---
+import { Icon } from 'astro-icon/components';
+import { SOCIAL_PLATFORMS } from '../../config/socials';
+import type { Settings } from '../../lib/settings';
+
+interface Props {
+  socials: Settings['socials'];
+  artistName: string;
+  variant: 'desktop' | 'mobile';
+}
+
+const { socials, artistName, variant } = Astro.props;
+
+const links = socials.map(({ platform, url }) => {
+  const { label, icon } = SOCIAL_PLATFORMS[platform];
+  const isEmail = platform === 'email';
+  return {
+    icon,
+    href: isEmail && !url.startsWith('mailto:') ? `mailto:${url}` : url,
+    label: isEmail ? `Email ${artistName}` : `${artistName} on ${label}`,
+    external: !isEmail,
+  };
+});
+---
+
+{
+  links.length > 0 && (
+    <ul role="list" class:list={['socials', `socials--${variant}`]}>
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-label={link.label}
+            title={link.label}
+            {...(link.external ? { target: '_blank', rel: 'noopener noreferrer me' } : {})}
+          >
+            <Icon name={link.icon} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .socials {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .socials a {
+    display: grid;
+    place-items: center;
+    padding: var(--space-1);
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .socials svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .socials--desktop a {
+    opacity: 0.75;
+  }
+
+  .socials--desktop a:hover {
+    opacity: 1;
+  }
+
+  .socials--mobile {
+    justify-content: center;
+    gap: var(--space-5);
+  }
+
+  .socials--mobile a {
+    color: var(--color-menu-text);
+  }
+
+  .socials--mobile a:hover {
+    color: var(--color-menu-text-hover);
+  }
+</style>

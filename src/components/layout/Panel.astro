@@ -1,0 +1,37 @@
+---
+/** Readable backdrop for text over the wallpaper (desktop). Plain on mobile. */
+interface Props {
+  headerStyle: 'glass' | 'solid' | 'none';
+}
+
+const { headerStyle } = Astro.props;
+---
+
+<div class="panel" data-style={headerStyle}>
+  <slot />
+</div>
+
+<style>
+  .panel {
+    padding-inline: var(--space-4);
+  }
+
+  @media (min-width: 769px) {
+    .panel {
+      max-width: 42rem;
+      margin-inline: auto;
+      padding: var(--space-6);
+      border-radius: var(--radius);
+    }
+
+    .panel[data-style='glass'] {
+      background: var(--color-backdrop-glass);
+      backdrop-filter: blur(14px) saturate(1.2);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    }
+
+    .panel[data-style='solid'] {
+      background: var(--color-backdrop-solid);
+    }
+  }
+</style>

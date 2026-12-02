@@ -1,0 +1,45 @@
+---
+import { withBase } from '../../config/site';
+
+interface Props {
+  name: string;
+  /** header: desktop header right slot. hero: big centered name on mobile. lightbox: top-left of the lightbox. */
+  variant: 'header' | 'hero' | 'lightbox';
+}
+
+const { name, variant } = Astro.props;
+---
+
+<a href={withBase('/')} class:list={['site-title', `site-title--${variant}`]}>{name}</a>
+
+<style>
+  .site-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: var(--tracking-display);
+    text-decoration: none;
+    line-height: 1.1;
+  }
+
+  .site-title--header {
+    font-size: var(--text-title-desktop);
+    white-space: nowrap;
+  }
+
+  .site-title--lightbox {
+    font-size: 2rem;
+  }
+
+  .site-title--hero {
+    display: block;
+    text-align: center;
+    font-size: var(--text-display);
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  @media (min-width: 769px) {
+    .site-title--hero {
+      display: none;
+    }
+  }
+</style>

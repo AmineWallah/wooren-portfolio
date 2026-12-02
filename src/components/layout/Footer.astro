@@ -1,0 +1,53 @@
+---
+import type { Settings } from '../../lib/settings';
+
+interface Props {
+  settings: Settings;
+}
+
+const { settings } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" data-style={settings.headerStyle}>
+  <p>© {year} {settings.artistName}</p>
+  {
+    settings.showCredit && (
+      <p>
+        Site by <a href="https://github.com/AmineWallah" target="_blank" rel="noopener noreferrer">Amine</a>
+      </p>
+    )
+  }
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-6) var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 769px) {
+    .site-footer {
+      width: fit-content;
+      margin: var(--space-7) auto var(--space-5);
+      padding: var(--space-2) var(--space-5);
+      border-radius: 999px;
+      color: var(--color-text);
+    }
+
+    .site-footer[data-style='glass'] {
+      background: var(--color-backdrop-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .site-footer[data-style='solid'] {
+      background: var(--color-backdrop-solid);
+    }
+  }
+</style>
