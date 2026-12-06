@@ -1,0 +1,174 @@
+---
+/**
+ * Desktop image viewer (reference: docs/lightbox-reference.png).
+ * Server renders the shell + filmstrip + JSON data; scripts/lightbox.ts drives it.
+ * Opened by clicks on any [data-lightbox-index] element on the page.
+ */
+import { Icon } from 'astro-icon/components';
+import Filmstrip from './Filmstrip.astro';
+import SiteTitle from '../layout/SiteTitle.astro';
+import { serializeForScript, type LightboxItem } from '../../lib/lightbox-data';
+
+interface Props {
+  items: LightboxItem[];
+  artistName: string;
+}
+
+const { items, artistName } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <>
+      <dialog class="lightbox" data-lightbox aria-label="Image viewer">
+        <div class="lightbox__top">
+          <SiteTitle name={artistName} variant="lightbox" />
+          <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close">
+            <Icon name="lucide:x" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div class="lightbox__stage" data-lightbox-stage>
+          <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous image">
+            <Icon name="lucide:chevron-left" aria-hidden="true" />
+          </button>
+          <img class="lightbox__image" data-lightbox-image alt="" />
+          <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Next image">
+            <Icon name="lucide:chevron-right" aria-hidden="true" />
+          </button>
+        </div>
+
+        <Filmstrip items={items} />
+        <p class="visually-hidden" aria-live="polite" data-lightbox-status />
+      </dialog>
+      <script type="application/json" id="lightbox-data" set:html={serializeForScript(items)} />
+    </>
+  )
+}
+
+<script>
+  import '../../scripts/lightbox';
+</script>
+
+<style>
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--color-text);
+    background: var(--lightbox-bg);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    animation: lightbox-in var(--duration-fast) ease-out;
+  }
+
+  .lightbox::backdrop {
+    background: var(--lightbox-bg);
+  }
+
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .lightbox__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-7) var(--space-3);
+  }
+
+  .lightbox__close {
+    display: grid;
+    place-items: center;
+    padding: var(--space-2);
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) ease;
+  }
+
+  .lightbox__close:hover {
+    color: var(--color-text);
+  }
+
+  .lightbox__close svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .lightbox__stage {
+    position: relative;
+    display: grid;
+    /* Explicit 1x1 track gives the image a definite box, so max-height: 100% actually constrains it */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    min-height: 0;
+    overflow: hidden;
+    padding: var(--space-2) var(--space-8);
+  }
+
+  .lightbox__image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+  }
+
+  /* Transition only on the way in: hiding is instant, showing fades */
+  .lightbox__image.is-visible {
+    opacity: 1;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .lightbox__nav {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    padding: var(--space-3);
+    color: var(--color-text-muted);
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) ease,
+      color var(--duration-fast) ease;
+  }
+
+  .lightbox__nav svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .lightbox__nav--prev {
+    left: var(--space-4);
+  }
+
+  .lightbox__nav--next {
+    right: var(--space-4);
+  }
+
+  .lightbox__stage:hover .lightbox__nav,
+  .lightbox__nav:focus-visible {
+    opacity: 1;
+  }
+
+  .lightbox__nav:hover {
+    color: var(--color-text);
+  }
+
+  /* The viewer covers the whole page, so dropping the scrollbar causes no visible shift */
+  :global(html.lightbox-open) {
+    overflow: hidden;
+  }
+</style>

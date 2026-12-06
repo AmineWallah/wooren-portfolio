@@ -1,0 +1,55 @@
+---
+import type { LightboxItem } from '../../lib/lightbox-data';
+
+interface Props {
+  items: LightboxItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="filmstrip" role="list" aria-label="All images">
+  {
+    items.map((item, index) => (
+      <li>
+        <button type="button" class="filmstrip__thumb" data-film-index={index} aria-label={`Show ${item.title}`}>
+          <img src={item.film.src} width={item.film.width} height={item.film.height} alt="" loading="lazy" decoding="async" />
+        </button>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .filmstrip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1);
+    max-height: 28vh;
+    overflow-y: auto;
+    padding: var(--space-3) var(--space-6) var(--space-5);
+  }
+
+  .filmstrip__thumb {
+    display: block;
+    padding: 0;
+    opacity: 0.45;
+    outline-offset: 2px;
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .filmstrip__thumb img {
+    height: 40px;
+    width: auto;
+  }
+
+  .filmstrip__thumb:hover,
+  .filmstrip__thumb[aria-current='true'] {
+    opacity: 1;
+  }
+
+  .filmstrip__thumb[aria-current='true'] {
+    box-shadow: 0 0 0 2px var(--color-text);
+  }
+</style>
