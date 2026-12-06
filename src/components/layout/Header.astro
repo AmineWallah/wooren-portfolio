@@ -1,5 +1,9 @@
 ---
-/** Desktop header: artist name + nav (left), social icons (right). Hidden on mobile. */
+/**
+ * Desktop header: artist name + nav (left), social icons (right). Hidden on mobile.
+ * `placement="lightbox"` reuses it inside the image viewer: no sticky, no backdrop,
+ * and an `end` slot after the icons (used for the close button).
+ */
 import NavBar from './NavBar.astro';
 import SiteTitle from './SiteTitle.astro';
 import SocialLinks from '../social/SocialLinks.astro';
@@ -9,16 +13,22 @@ import type { Settings } from '../../lib/settings';
 interface Props {
   settings: Settings;
   current: SectionKey | null;
+  placement?: 'page' | 'lightbox';
 }
 
-const { settings, current } = Astro.props;
+const { settings, current, placement = 'page' } = Astro.props;
+const isLightbox = placement === 'lightbox';
 ---
 
-<header class="site-header" data-style={settings.headerStyle}>
+<header
+  class:list={['site-header', { 'site-header--lightbox': isLightbox }]}
+  data-style={isLightbox ? 'none' : settings.headerStyle}
+>
   <SiteTitle name={settings.artistName} variant="header" />
   <NavBar labels={settings.navLabels} current={current} variant="desktop" />
   <div class="site-header__socials">
     <SocialLinks socials={settings.socials} artistName={settings.artistName} variant="desktop" />
+    <slot name="end" />
   </div>
 </header>
 
@@ -52,6 +62,13 @@ const { settings, current } = Astro.props;
 
     .site-header__socials {
       align-self: center;
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    .site-header--lightbox {
+      position: static;
     }
   }
 </style>

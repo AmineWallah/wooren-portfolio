@@ -14,5 +14,5 @@ const lightboxItems = await toLightboxItems(pieces);
 <BaseLayout current="illustration">
   <h1 class="visually-hidden">{settings.navLabels.illustration}</h1>
   <GalleryGrid pieces={pieces} emptyMessage="No artwork yet." />
-  <Lightbox items={lightboxItems} artistName={settings.artistName} />
+  <Lightbox items={lightboxItems} settings={settings} current="illustration" />
 </BaseLayout>

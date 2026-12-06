@@ -6,27 +6,30 @@
  */
 import { Icon } from 'astro-icon/components';
 import Filmstrip from './Filmstrip.astro';
-import SiteTitle from '../layout/SiteTitle.astro';
+import Header from '../layout/Header.astro';
 import { serializeForScript, type LightboxItem } from '../../lib/lightbox-data';
+import type { SectionKey } from '../../config/sections';
+import type { Settings } from '../../lib/settings';
 
 interface Props {
   items: LightboxItem[];
-  artistName: string;
+  settings: Settings;
+  /** Section this gallery belongs to (marked in the viewer's nav). */
+  current: SectionKey;
 }
 
-const { items, artistName } = Astro.props;
+const { items, settings, current } = Astro.props;
 ---
 
 {
   items.length > 0 && (
     <>
       <dialog class="lightbox" data-lightbox aria-label="Image viewer">
-        <div class="lightbox__top">
-          <SiteTitle name={artistName} variant="lightbox" />
-          <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close">
+        <Header settings={settings} current={current} placement="lightbox">
+          <button slot="end" type="button" class="lightbox__close" data-lightbox-close aria-label="Close">
             <Icon name="lucide:x" aria-hidden="true" />
           </button>
-        </div>
+        </Header>
 
         <div class="lightbox__stage" data-lightbox-stage>
           <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous image">
@@ -79,13 +82,6 @@ const { items, artistName } = Astro.props;
     from {
       opacity: 0;
     }
-  }
-
-  .lightbox__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-5) var(--space-7) var(--space-3);
   }
 
   .lightbox__close {

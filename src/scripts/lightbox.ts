@@ -124,6 +124,15 @@ if (dialog && dataEl) {
   });
 
   dialog.querySelector('[data-lightbox-close]')!.addEventListener('click', requestClose);
+
+  // Links to the page you're already on (artist name, current section): close instead of reloading
+  dialog.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
+    if (link && link.origin === location.origin && link.pathname === location.pathname) {
+      event.preventDefault();
+      requestClose();
+    }
+  });
   dialog.querySelector('[data-lightbox-prev]')!.addEventListener('click', () => go(-1));
   dialog.querySelector('[data-lightbox-next]')!.addEventListener('click', () => go(1));
 
