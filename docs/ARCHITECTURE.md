@@ -19,6 +19,8 @@
 
 **Hard rule:** no runtime requests to third-party domains (fonts, icons, analytics, CDNs). The artist is in mainland China.
 
+**AI-training opt-out:** `public/robots.txt` disallows the known AI training crawlers (search engines stay allowed), and `BaseLayout` adds `<meta name="robots" content="noai, noimageai">`. robots.txt only takes effect at a domain root, so it starts working once the custom domain is live.
+
 ---
 
 ## 2. Folder structure
@@ -40,10 +42,9 @@
     ├── content.config.ts           # all collection schemas
     ├── content/                    # everything the CMS edits
     │   ├── settings/
-    │   │   └── site.json           # single settings entry
-    │   ├── illustration/           # one .md per piece (frontmatter only)
-    │   ├── sketches/               # one .md per piece
-    │   ├── stories/                # one .md per story
+    │   │   └── site.json           # single settings object
+    │   ├── galleries/              # one .json per gallery section: { items: [...] }
+    │   ├── stories/                # (planned)
     │   └── pages/
     │       └── contact.md
     ├── assets/
@@ -55,7 +56,8 @@
     │   └── socials.ts              # platform -> icon name + label mapping
     ├── lib/
     │   ├── settings.ts             # getSettings(): typed settings entry
-    │   ├── content.ts              # getPieces(section), getStories(), sorting, hidden filter
+    │   ├── content.ts              # getPieces(gallery): visible items in CMS order + slugs
+    │   ├── masonry.ts              # build-time column distribution
     │   ├── images.ts               # image presets + builders (thumb, full, film, wallpaper, og)
     │   └── lightbox-data.ts        # toLightboxItems(): entries -> serializable LightboxItem[]
     ├── layouts/
@@ -105,49 +107,26 @@
 
 ## 3. Data model (`src/content.config.ts`)
 
-### `settings`: `file()` loader on `src/content/settings/site.json` (single entry)
-```
-artistName: string
-wallpaper?: image()
-backgroundColor: string            # hex, fallback behind the wallpaper
-headerStyle: 'glass' | 'solid' | 'none'   # default 'glass'
-lightboxBackground: string         # hex, default '#ffffff'
-navLabels: { illustration, sketches, story, contact }: string
-socials: Array<{ platform: enum(see config/socials.ts), url: string(url or mailto) }>
-seoDescription: string
-shareImage?: image()
-showCredit: boolean                # default true
-```
-Verified: `image()` resolves relative paths in the `file()`-loaded JSON. The file is an array with one object whose `id` is `"site"`.
+All CMS-edited data is JSON. Every content file sits at `src/content/<folder>/`, so image paths are stored as `../../assets/uploads/<file>` (Pages CMS media `output`).
 
-### `illustration`, `sketches`: `glob()` loader on `src/content/<section>/*.md`
+### `settings`: `glob()` on `src/content/settings/*.json`, one file `site.json` (entry id `site`)
+A plain JSON object:
 ```
-title: string
-image: image()
-alt?: string                       # falls back to title
-date: date
-order?: number
-description?: string
-hidden: boolean                    # default false
+artistName, wallpaper?: image(), backgroundColor, headerStyle: 'glass'|'solid'|'none',
+lightboxBackground, navLabels: { illustration, characters, sketches, story, shop, project, contact },
+socials: [{ platform, url }], seoDescription, shareImage?: image(), showCredit
 ```
-Slug = file name. It is used for URL hashes, so it must be stable.
+The CMS currently exposes only `wallpaper`. `.pages.yml` sets `settings.content.merge: true` so saving never drops the other keys.
 
-### `stories`: `glob()` on `src/content/stories/*.md`
+### `galleries`: `glob()` on `src/content/galleries/*.json`, one file per gallery section (entry id = section key)
 ```
-title: string
-date: date
-description?: string
-cover?: image()                    # falls back to pages[0]
-pages: Array<{ image: image(), alt?: string }>   # order = reading order
-hidden: boolean
+{ "items": [ { image: image(), title, alt?, hidden? }, ... ] }
 ```
+- **Array order = display order.** The CMS edits `items` as a drag-and-drop list: add, remove, reorder and rename all happen in one file.
+- `lib/content.ts` `getPieces(key)` filters hidden items, falls back to the title for alt text, and derives a stable, deduplicated `slug` from the title (used for lightbox deep links later).
+- Live now: `illustration.json` (home page). Characters and Sketch & Practice will be `characters.json` / `sketches.json` with the same shape.
 
-### `pages`: `glob()` on `src/content/pages/*.md`
-`contact.md`: `title`, `portrait?: image()`, `email`, plus a markdown body.
-
-**Image paths:** every image field stores a path relative to the content file: `../../assets/uploads/<file>`. All content files sit at the same depth (`src/content/<collection>/`), so one media output path works for every collection.
-
----
+### Planned: `stories`, `pages` (contact). Same approach, to be defined in their milestones.
 
 ## 4. Image pipeline (`src/lib/images.ts`)
 
@@ -159,7 +138,7 @@ hidden: boolean
 | `wallpaper` | desktop background | `getImage()` AVIF + WebP at 1920 and 2560, quality ~70 |
 | `og` | share image | JPEG 1200×630 |
 
-- **One gallery markup for both layouts.** CSS switches the grid between masonry columns (desktop) and a single column (mobile); `sizes` covers both. Don't render separate mobile/desktop markup.
+- **One gallery markup for both layouts.** `lib/masonry.ts` assigns items to 3 columns at build time (shortest column first, using aspect ratios), so CMS order reads left to right on desktop. On mobile the column wrappers become `display: contents` and each item's `order: <index>` restores the CMS order in a single column. `sizes` covers both layouts.
 - **Wallpaper:** `Background.astro` outputs a `<style>` whose `background-image: image-set(...)` sits *inside* `@media (min-width: 769px)`. Mobile never matches the rule, so it never downloads the file. The layer is `position: fixed; inset: 0; z-index: var(--z-background); background-size: cover; background-position: center`.
 - Astro caches transformed images in `node_modules/.astro`; `withastro/action` caches that directory between CI runs.
 
@@ -200,17 +179,13 @@ hidden: boolean
 
 ## 7. CMS (`.pages.yml`)
 
-- **media:** repo folder `src/assets/uploads`; the path written into content is `../../assets/uploads` (check Pages CMS's media `input`/`output` options for the exact keys).
-- **content entries:**
-  - `settings`: type `file`, `src/content/settings/site.json`
-  - `illustration`: type `collection`, `src/content/illustration`, file name from the title slug
-  - `sketches`: same shape
-  - `stories`: collection, with `pages` as a list of objects (image + alt) that the artist can reorder
-  - `contact`: type `file`, `src/content/pages/contact.md`, with a rich-text body
-- Field names match the schemas in §3 exactly. Labels and descriptions are written for the artist ("Image shown in the gallery", "Leave empty to sort by date").
-- Social `platform` is a `select` whose options match `config/socials.ts`.
-
----
+- **media:** `input: src/assets/uploads`, `output: ../../assets/uploads`.
+- **settings.content.merge: true:** saves keep JSON keys that aren't shown in the forms.
+- **content entries (current):**
+  - `illustration`: type `file`, `src/content/galleries/illustration.json`, `operations: false`, field `items` = list of objects (image, title, alt, hidden).
+  - `settings`: type `file`, `src/content/settings/site.json`, `operations: false`, field `wallpaper` only.
+- **Access:** the Pages CMS GitHub App is installed on this repo only. Editing requires write access to the repo. Nobody else is invited yet.
+- Labels and descriptions are written for the artist.
 
 ## 8. Deploy
 

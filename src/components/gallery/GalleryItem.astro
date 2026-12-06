@@ -1,0 +1,59 @@
+---
+import { Picture } from 'astro:assets';
+import type { Piece } from '../../lib/content';
+import { THUMB_SIZES, THUMB_WIDTHS, buildFullImage } from '../../lib/images';
+
+interface Props {
+  piece: Piece;
+  /** Position in CMS order; drives mobile ordering and (later) the lightbox index. */
+  index: number;
+  /** First items load eagerly so the top of the page appears immediately. */
+  eager: boolean;
+}
+
+const { piece, index, eager } = Astro.props;
+const fullSrc = await buildFullImage(piece.image);
+---
+
+<a
+  class="gallery-item"
+  href={fullSrc}
+  id={piece.slug}
+  data-lightbox-index={index}
+  style={`--order: ${index}`}
+  aria-label={piece.title}
+>
+  <Picture
+    src={piece.image}
+    alt={piece.alt}
+    formats={['avif', 'webp']}
+    widths={THUMB_WIDTHS.filter((w) => w <= piece.image.width)}
+    sizes={THUMB_SIZES}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={index === 0 ? 'high' : 'auto'}
+  />
+</a>
+
+<style>
+  .gallery-item {
+    display: block;
+    order: var(--order);
+    border-radius: 2px;
+    overflow: hidden;
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      filter var(--duration-base) var(--ease-out);
+  }
+
+  .gallery-item :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 769px) and (hover: hover) {
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.04);
+    }
+  }
+</style>

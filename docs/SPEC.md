@@ -103,13 +103,13 @@ Reproduce `mobile-reference.png`.
 | Area | Fields |
 |---|---|
 | Site settings | artist name, wallpaper image, fallback background color, header backdrop style (`glass` / `solid` / `none`), lightbox background color, nav labels (fixed order), social links (platform + URL, reorderable), SEO description, default share image, footer credit on/off |
-| Illustration, Sketches | per piece: image (required), title (required), alt text, date, order (optional), description (optional), hidden toggle |
+| Illustration (live), Characters, Sketch & Practice | a reorderable list per section; per piece: image (required), title (required), alt text (optional), hidden toggle |
 | Stories | title, cover, description, date, pages (reorderable list of images, each with optional alt) |
 | Contact | body text, portrait, email |
 
 All CMS labels use plain English that a non-developer understands.
 
-**Ordering:** pieces are sorted by `order` ascending when set, then by `date` descending. Hidden entries are left out of the build entirely.
+**Ordering:** pieces appear in the order of the CMS list (drag and drop). Hidden entries are left out of the build entirely.
 
 ---
 

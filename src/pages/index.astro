@@ -1,23 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Panel from '../components/layout/Panel.astro';
+import GalleryGrid from '../components/gallery/GalleryGrid.astro';
 import { getSettings } from '../lib/settings';
+import { getPieces } from '../lib/content';
 
 const settings = await getSettings();
+const pieces = await getPieces('illustration');
 ---
 
 <BaseLayout current="illustration">
   <h1 class="visually-hidden">{settings.navLabels.illustration}</h1>
-  <div class="placeholder">
-    <Panel headerStyle={settings.headerStyle}>
-      <p>The illustration gallery goes here (next milestone).</p>
-    </Panel>
-  </div>
+  <GalleryGrid pieces={pieces} emptyMessage="No artwork yet." />
 </BaseLayout>
-
-<style>
-  .placeholder {
-    padding-block: var(--space-8);
-    text-align: center;
-  }
-</style>

@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "image": "../../assets/uploads/placeholder-1.jpg", "title": "Placeholder one" },
+    { "image": "../../assets/uploads/placeholder-2.jpg", "title": "Placeholder two" },
+    { "image": "../../assets/uploads/placeholder-3.jpg", "title": "Placeholder three" },
+    { "image": "../../assets/uploads/placeholder-4.jpg", "title": "Placeholder four" },
+    { "image": "../../assets/uploads/placeholder-5.jpg", "title": "Placeholder five" }
+  ]
+}

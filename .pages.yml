@@ -1,0 +1,55 @@
+# Pages CMS configuration (https://pagescms.org/docs/)
+# Edits files in this repo; every save is a commit to main, which triggers the deploy workflow.
+
+media:
+  input: src/assets/uploads
+  # Saved paths are relative to the content files in src/content/<folder>/,
+  # which is what Astro's image() schema expects.
+  output: ../../assets/uploads
+
+settings:
+  content:
+    # Keep JSON keys the forms below don't show (e.g. nav labels, socials) when saving.
+    merge: true
+
+content:
+  - name: illustration
+    label: Main page (Illustration)
+    type: file
+    path: src/content/galleries/illustration.json
+    format: json
+    operations: false
+    fields:
+      - name: items
+        label: Artwork
+        description: Drag to reorder. The first item shows first on the page.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: alt
+            label: Description for screen readers (optional, defaults to the title)
+            type: string
+          - name: hidden
+            label: Hide from the site
+            type: boolean
+            default: false
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/content/settings/site.json
+    format: json
+    operations: false
+    fields:
+      - name: wallpaper
+        label: Background picture (desktop only)
+        description: Fills the whole page behind the content. Large landscape images work best.
+        type: image

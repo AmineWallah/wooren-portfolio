@@ -24,3 +24,13 @@ export async function buildWallpaper(src: ImageMetadata): Promise<WallpaperSourc
   const [standard, large] = await Promise.all([variant(1920), variant(2560)]);
   return { standard, large };
 }
+
+/** Responsive widths for gallery thumbnails (desktop ~1/3 viewport, mobile full width). */
+export const THUMB_WIDTHS = [400, 800, 1200];
+export const THUMB_SIZES = '(min-width: 769px) 30vw, 100vw';
+
+/** Large single file for the no-JS link target (and later the lightbox). */
+export async function buildFullImage(src: ImageMetadata) {
+  const img = await getImage({ src, width: capWidth(src, 2560), format: 'webp', quality: 82 });
+  return img.src;
+}

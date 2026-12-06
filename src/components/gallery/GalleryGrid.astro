@@ -1,0 +1,77 @@
+---
+/**
+ * Desktop: build-time masonry columns (balanced heights, CMS order reads left-to-right).
+ * Mobile: the column wrappers collapse (display: contents) and items fall back to CMS order
+ * through their `order` value, giving one full-width column from the same markup.
+ */
+import GalleryItem from './GalleryItem.astro';
+import type { Piece } from '../../lib/content';
+import { distributeIntoColumns } from '../../lib/masonry';
+
+interface Props {
+  pieces: Piece[];
+  /** Shown when the gallery has no visible pieces. */
+  emptyMessage: string;
+}
+
+const DESKTOP_COLUMNS = 3;
+const EAGER_COUNT = 3;
+
+const { pieces, emptyMessage } = Astro.props;
+const columns = distributeIntoColumns(pieces, DESKTOP_COLUMNS, (p) => p.image.height / p.image.width);
+---
+
+{
+  pieces.length === 0 ? (
+    <p class="gallery-empty">{emptyMessage}</p>
+  ) : (
+    <div class="gallery" style={`--columns: ${DESKTOP_COLUMNS}`}>
+      {columns.map((column) => (
+        <div class="gallery__column">
+          {column.map(({ item, index }) => (
+            <GalleryItem piece={item} index={index} eager={index < EAGER_COUNT} />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-2) var(--space-4) var(--space-8);
+  }
+
+  /* Mobile: columns dissolve so every item is a direct flex child, sorted by CMS order */
+  .gallery__column {
+    display: contents;
+  }
+
+  .gallery-empty {
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 769px) {
+    .gallery {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--space-5);
+      max-width: var(--content-max);
+      margin-inline: auto;
+      padding: var(--space-6) var(--space-7) var(--space-8);
+    }
+
+    .gallery__column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+</style>
