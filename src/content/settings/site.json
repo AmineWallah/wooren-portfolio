@@ -1,6 +1,5 @@
 {
   "artistName": "Wooren",
-  "wallpaper": "../../assets/uploads/placeholder-wallpaper.jpg",
   "backgroundColor": "#8c8378",
   "headerStyle": "glass",
   "lightboxBackground": "#ffffff",
@@ -24,5 +23,6 @@
     }
   ],
   "seoDescription": "Illustration, sketches and stories by Wooren.",
-  "showCredit": true
+  "showCredit": true,
+  "wallpaper": "../../assets/uploads/698444.png"
 }
