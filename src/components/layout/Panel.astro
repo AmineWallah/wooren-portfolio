@@ -2,12 +2,13 @@
 /** Readable backdrop for text over the wallpaper (desktop). Plain on mobile. */
 interface Props {
   headerStyle: 'glass' | 'solid' | 'none';
+  width?: 'narrow' | 'wide';
 }
 
-const { headerStyle } = Astro.props;
+const { headerStyle, width = 'narrow' } = Astro.props;
 ---
 
-<div class="panel" data-style={headerStyle}>
+<div class="panel" data-style={headerStyle} data-width={width}>
   <slot />
 </div>
 
@@ -22,6 +23,11 @@ const { headerStyle } = Astro.props;
       margin-inline: auto;
       padding: var(--space-6);
       border-radius: var(--radius);
+    }
+
+    .panel[data-width='wide'] {
+      max-width: 62rem;
+      padding: var(--space-7);
     }
 
     .panel[data-style='glass'] {

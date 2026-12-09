@@ -1,0 +1,179 @@
+---
+/**
+ * Inquiry form. Not connected yet: scripts/contact-form.ts blocks submission and shows a notice.
+ * Field names are the payload keys the future relay (e.g. Discord webhook) will receive.
+ */
+interface Props {
+  heading: string;
+  intro: string;
+}
+
+const { heading, intro } = Astro.props;
+---
+
+<section class="inquiries" aria-labelledby="inquiries-heading">
+  <h2 id="inquiries-heading" class="inquiries__heading">{heading}</h2>
+  {intro && <p class="inquiries__intro">{intro}</p>}
+
+  <form class="form" data-contact-form novalidate>
+    <fieldset class="form__group">
+      <legend class="form__legend">Name</legend>
+      <div class="form__row">
+        <label class="form__field">
+          <span class="form__label">First Name <small>(required)</small></span>
+          <input name="firstName" type="text" autocomplete="given-name" required maxlength="100" />
+        </label>
+        <label class="form__field">
+          <span class="form__label">Last Name <small>(required)</small></span>
+          <input name="lastName" type="text" autocomplete="family-name" required maxlength="100" />
+        </label>
+      </div>
+    </fieldset>
+
+    <label class="form__field">
+      <span class="form__label">Email Address <small>(required)</small></span>
+      <input name="email" type="email" autocomplete="email" required maxlength="200" />
+    </label>
+
+    <label class="form__field">
+      <span class="form__label">Subject <small>(required)</small></span>
+      <input name="subject" type="text" required maxlength="200" />
+    </label>
+
+    <label class="form__field">
+      <span class="form__label">Message <small>(required)</small></span>
+      <textarea name="message" rows="6" required maxlength="4000"></textarea>
+    </label>
+
+    <!-- Spam trap for the future relay: humans never see or fill this -->
+    <label class="form__trap" aria-hidden="true">
+      Website <input name="website" type="text" tabindex="-1" autocomplete="off" />
+    </label>
+
+    <div class="form__actions">
+      <button type="submit" class="form__submit">Send</button>
+      <p class="form__status" role="status" data-contact-status></p>
+    </div>
+  </form>
+</section>
+
+<script>
+  import '../../scripts/contact-form';
+</script>
+
+<style>
+  .inquiries__heading {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: var(--space-3);
+  }
+
+  .inquiries__intro {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 46rem;
+  }
+
+  .form__group {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .form__legend {
+    padding: 0;
+    margin-bottom: var(--space-1);
+  }
+
+  .form__row {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .form__field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .form__label {
+    font-size: var(--text-sm);
+  }
+
+  .form__label small {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .form input,
+  .form textarea {
+    width: 100%;
+    font: inherit;
+    padding: var(--space-3);
+    border: 1px solid #c9c9c9;
+    border-radius: 2px;
+    background: #fafafa;
+    color: var(--color-text);
+  }
+
+  .form textarea {
+    resize: vertical;
+  }
+
+  .form input:focus-visible,
+  .form textarea:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+
+  .form [aria-invalid='true'] {
+    border-color: #b3261e;
+  }
+
+  .form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .form__submit {
+    padding: var(--space-3) var(--space-7);
+    background: #222;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background var(--duration-fast) ease;
+  }
+
+  .form__submit:hover {
+    background: #000;
+  }
+
+  .form__status {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 769px) {
+    .form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -59,4 +59,20 @@ const galleries = defineCollection({
     }),
 });
 
-export const collections = { settings, galleries };
+/**
+ * Single pages edited in the CMS: src/content/pages/<page>.md (entry id = file name).
+ * The Markdown body holds the long text (rich-text in the CMS).
+ */
+const pages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/pages' }),
+  schema: ({ image }) =>
+    z.object({
+      portrait: image().optional(),
+      aboutHeading: z.string().default('About:'),
+      name: z.string().optional(),
+      inquiriesHeading: z.string().default('Inquiries:'),
+      inquiriesIntro: z.string().default(''),
+    }),
+});
+
+export const collections = { settings, galleries, pages };

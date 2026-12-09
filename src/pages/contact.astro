@@ -1,0 +1,41 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Panel from '../components/layout/Panel.astro';
+import AboutSection from '../components/contact/AboutSection.astro';
+import ContactForm from '../components/contact/ContactForm.astro';
+import { getSettings } from '../lib/settings';
+
+const settings = await getSettings();
+const page = await getEntry('pages', 'contact');
+if (!page) throw new Error('Missing src/content/pages/contact.md');
+const { Content } = await render(page);
+const { data } = page;
+---
+
+<BaseLayout title={settings.navLabels.contact} current="contact">
+  <div class="contact">
+    <Panel headerStyle={settings.headerStyle} width="wide">
+      <AboutSection
+        heading={data.aboutHeading}
+        name={data.name}
+        portrait={data.portrait}
+        portraitAlt={`Portrait of ${settings.artistName}`}
+      >
+        <Content />
+      </AboutSection>
+      <div class="contact__divider"></div>
+      <ContactForm heading={data.inquiriesHeading} intro={data.inquiriesIntro} />
+    </Panel>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact {
+    padding-block: var(--space-4) var(--space-8);
+  }
+
+  .contact__divider {
+    height: var(--space-8);
+  }
+</style>

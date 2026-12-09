@@ -53,3 +53,31 @@ content:
         label: Background picture (desktop only)
         description: Fills the whole page behind the content. Large landscape images work best.
         type: image
+
+  - name: contact
+    label: About + Contact page
+    type: file
+    path: src/content/pages/contact.md
+    operations: false
+    fields:
+      - name: portrait
+        label: Portrait
+        description: Shown next to the About text. Portrait (vertical) images work best.
+        type: image
+      - name: aboutHeading
+        label: About heading
+        type: string
+        default: "About:"
+      - name: name
+        label: Name shown above the text
+        type: string
+      - name: body
+        label: About text
+        type: rich-text
+      - name: inquiriesHeading
+        label: Contact heading
+        type: string
+        default: "Inquiries:"
+      - name: inquiriesIntro
+        label: Text above the contact form
+        type: text
