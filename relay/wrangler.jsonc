@@ -1,0 +1,23 @@
+{
+  // Cloudflare Worker that forwards contact-form messages to a Discord webhook.
+  // Secrets (never committed): DISCORD_WEBHOOK_URL, IP_HASH_SALT -> `npx wrangler secret put <NAME>`
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wooren-contact-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    // Comma-separated site origins allowed to call the relay (no trailing slash).
+    // Add the custom domain here once it exists.
+    "ALLOWED_ORIGINS": "https://aminewallah.github.io,http://localhost:4321",
+    // Seconds one visitor must wait between messages (2 hours).
+    "RATE_LIMIT_SECONDS": "7200"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "RATE_LIMIT",
+      // Replace with the id printed by `npx wrangler kv namespace create RATE_LIMIT`
+      "id": "2c29f48353f044a58872439ce2f2c923"
+    }
+  ]
+}

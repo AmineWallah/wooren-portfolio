@@ -9,6 +9,9 @@
   --color-menu-text-hover: #ffffff;
   --color-backdrop-glass: rgb(255 255 255 / 0.55);
   --color-backdrop-solid: #ffffff;
+  /* Opaque warm off-white for reading surfaces over the wallpaper */
+  --color-paper: #f5f2ec;
+  --color-input-border: #d6d0c6;
   --color-focus: #2f6feb;
 
   /* Injected from settings by BaseLayout (fallbacks here) */

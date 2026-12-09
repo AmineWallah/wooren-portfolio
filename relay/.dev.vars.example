@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `npm run dev` (never commit .dev.vars)
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/<id>/<token>
+IP_HASH_SALT=any-long-random-string

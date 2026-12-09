@@ -15,3 +15,9 @@ export function withBase(path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
   return `${base}${clean}`;
 }
+
+/**
+ * Contact-form relay (Cloudflare Worker in /relay). Empty string = form not connected.
+ * Set to the Worker URL after `npm run deploy` in /relay, e.g. 'https://wooren-contact-relay.<account>.workers.dev'.
+ */
+export const CONTACT_ENDPOINT = 'https://wooren-contact-relay.aminewallah.workers.dev';
