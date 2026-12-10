@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "image": "../../assets/uploads/placeholder-character-1.jpg",
+      "name": "Character One",
+      "subtitle": "Placeholder subtitle (optional)",
+      "description": "A short description of this character: who they are, their personality, their story.\n\nAdd as many paragraphs as you like. Leave a blank line between paragraphs."
+    },
+    {
+      "image": "../../assets/uploads/placeholder-character-2.jpg",
+      "name": "Character Two",
+      "subtitle": "Placeholder subtitle (optional)",
+      "description": "Second character placeholder. Even-numbered characters show their picture on the right."
+    },
+    {
+      "image": "../../assets/uploads/placeholder-character-3.jpg",
+      "name": "Character Three",
+      "description": "Third character placeholder, without a subtitle, to show that the subtitle is optional."
+    }
+  ]
+}

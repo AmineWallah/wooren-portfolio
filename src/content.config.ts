@@ -3,7 +3,12 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { SOCIAL_PLATFORM_KEYS } from './config/socials';
 
-const hexColor = z.string().regex(/^#[0-9a-fA-F]{3,8}$/, 'Use a hex color like #ffffff');
+const HEX = /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/;
+/** Hex color that falls back to a default instead of failing the build on a CMS typo. */
+const hexColor = (fallback: string) =>
+  z.string().regex(HEX).catch(fallback).default(fallback);
+/** Optional hex color: empty or invalid -> undefined. */
+const optionalHex = z.string().regex(HEX).optional().catch(undefined);
 
 /** One file: src/content/settings/site.json (entry id "site"). Edited in Pages CMS. */
 const settings = defineCollection({
@@ -12,9 +17,11 @@ const settings = defineCollection({
     z.object({
       artistName: z.string(),
       wallpaper: image().optional(),
-      backgroundColor: hexColor.default('#d9d4cc'),
-      headerStyle: z.enum(['glass', 'solid', 'none']).default('glass'),
-      lightboxBackground: hexColor.default('#ffffff'),
+      backgroundColor: hexColor('#d9d4cc'),
+      /** Reading-panel color. Empty = automatic near-white tinted from the wallpaper. */
+      panelColor: optionalHex,
+      headerStyle: z.enum(['glass', 'solid', 'none']).catch('glass').default('glass'),
+      lightboxBackground: hexColor('#ffffff'),
       navLabels: z.object({
         illustration: z.string(),
         characters: z.string(),
@@ -75,4 +82,27 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { settings, galleries, pages };
+/**
+ * Character sheets: src/content/characters/characters.json (entry id "characters").
+ * `items` order = display order (alternating image left/right).
+ */
+const characters = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/characters' }),
+  schema: ({ image }) =>
+    z.object({
+      items: z
+        .array(
+          z.object({
+            image: image(),
+            name: z.string().min(1),
+            subtitle: z.string().optional(),
+            description: z.string().optional(),
+            alt: z.string().optional(),
+            hidden: z.boolean().optional(),
+          }),
+        )
+        .default([]),
+    }),
+});
+
+export const collections = { settings, galleries, pages, characters };

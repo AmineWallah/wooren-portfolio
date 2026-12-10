@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "image": "../../assets/uploads/placeholder-sketch-1.jpg",
+      "title": "Sketch one"
+    },
+    {
+      "image": "../../assets/uploads/placeholder-sketch-2.jpg",
+      "title": "Sketch two"
+    },
+    {
+      "image": "../../assets/uploads/placeholder-sketch-3.jpg",
+      "title": "Sketch three"
+    },
+    {
+      "image": "../../assets/uploads/placeholder-sketch-4.jpg",
+      "title": "Sketch four"
+    },
+    {
+      "image": "../../assets/uploads/placeholder-sketch-5.jpg",
+      "title": "Sketch five"
+    },
+    {
+      "image": "../../assets/uploads/placeholder-sketch-6.jpg",
+      "title": "Sketch six"
+    }
+  ]
+}

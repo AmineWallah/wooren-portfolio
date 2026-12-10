@@ -1,0 +1,113 @@
+---
+/**
+ * One character: picture + name/subtitle/description.
+ * side="left": picture on the left (1st, 3rd, ...). side="right": picture on the right.
+ * Mobile always stacks picture above text.
+ */
+import { Picture } from 'astro:assets';
+import type { Character } from '../../lib/content';
+
+interface Props {
+  character: Character;
+  index: number;
+  side: 'left' | 'right';
+}
+
+const { character, index, side } = Astro.props;
+const headingId = `character-${character.slug}`;
+---
+
+<article class="character" data-side={side} id={character.slug} aria-labelledby={headingId}>
+  <a class="character__media" href={character.image.src} data-lightbox-index={index} aria-label={`View ${character.title}`}>
+    <Picture
+      src={character.image}
+      alt={character.alt}
+      formats={['avif', 'webp']}
+      widths={[480, 960, 1440].filter((w) => w <= character.image.width)}
+      sizes="(min-width: 769px) 40vw, 100vw"
+      loading={index === 0 ? 'eager' : 'lazy'}
+    />
+  </a>
+  <div class="character__text">
+    <h2 class="character__name" id={headingId}>{character.title}</h2>
+    {character.subtitle && <p class="character__subtitle">{character.subtitle}</p>}
+    {
+      character.paragraphs.map((lines) => (
+        <p class="character__paragraph">
+          {lines.map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </p>
+      ))
+    }
+  </div>
+</article>
+
+<style>
+  .character {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .character__media {
+    display: block;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .character__media :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .character__name {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .character__subtitle {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .character__paragraph {
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .character__subtitle + .character__paragraph {
+    margin-top: var(--space-5);
+  }
+
+  @media (min-width: 769px) {
+    .character {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .character[data-side='right'] {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+
+    .character[data-side='right'] .character__media {
+      order: 2;
+    }
+
+    .character__media {
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+
+    .character__media:hover {
+      transform: translateY(-3px);
+    }
+  }
+</style>

@@ -1,18 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import GalleryGrid from '../components/gallery/GalleryGrid.astro';
-import Lightbox from '../components/lightbox/Lightbox.astro';
-import { getSettings } from '../lib/settings';
-import { getPieces } from '../lib/content';
-import { toLightboxItems } from '../lib/lightbox-data';
-
-const settings = await getSettings();
-const pieces = await getPieces('illustration');
-const lightboxItems = await toLightboxItems(pieces);
+import GalleryPage from '../components/gallery/GalleryPage.astro';
 ---
 
-<BaseLayout current="illustration">
-  <h1 class="visually-hidden">{settings.navLabels.illustration}</h1>
-  <GalleryGrid pieces={pieces} emptyMessage="No artwork yet." />
-  <Lightbox items={lightboxItems} settings={settings} current="illustration" />
-</BaseLayout>
+<GalleryPage gallery="illustration" isHome />

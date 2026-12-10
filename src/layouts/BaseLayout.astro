@@ -11,6 +11,7 @@ import Header from '../components/layout/Header.astro';
 import MobileMenu from '../components/layout/MobileMenu.astro';
 import SiteTitle from '../components/layout/SiteTitle.astro';
 import { getSettings } from '../lib/settings';
+import { getWallpaperTint } from '../lib/accent';
 import { withBase } from '../config/site';
 import type { SectionKey } from '../config/sections';
 
@@ -28,7 +29,8 @@ const settings = await getSettings();
 const pageTitle = title ? `${title} | ${settings.artistName}` : settings.artistName;
 const pageDescription = description ?? settings.seoDescription;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const themeVars = `--bg-color: ${settings.backgroundColor}; --lightbox-bg: ${settings.lightboxBackground};`;
+const paperColor = settings.panelColor ?? (await getWallpaperTint());
+const themeVars = `--bg-color: ${settings.backgroundColor}; --lightbox-bg: ${settings.lightboxBackground}; --color-paper: ${paperColor};`;
 ---
 
 <!doctype html>

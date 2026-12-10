@@ -9,12 +9,13 @@ media:
 
 settings:
   content:
-    # Keep JSON keys the forms below don't show (e.g. nav labels, socials) when saving.
+    # Keep JSON keys the forms below don't show when saving.
     merge: true
 
 content:
+  # ---------------------------------------------------------------- Galleries
   - name: illustration
-    label: Main page (Illustration)
+    label: Illustration (home page)
     type: file
     path: src/content/galleries/illustration.json
     format: json
@@ -22,9 +23,12 @@ content:
     fields:
       - name: items
         label: Artwork
-        description: Drag to reorder. The first item shows first on the page.
+        description: Reorder to change the order on the page. The first item shows first.
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
         fields:
           - name: image
             label: Image
@@ -32,6 +36,7 @@ content:
             required: true
           - name: title
             label: Title
+            description: Also used in the image's link, so renaming changes its address.
             type: string
             required: true
           - name: alt
@@ -42,18 +47,80 @@ content:
             type: boolean
             default: false
 
-  - name: settings
-    label: Site settings
+  - name: sketches
+    label: Sketch & Practice
     type: file
-    path: src/content/settings/site.json
+    path: src/content/galleries/sketches.json
     format: json
     operations: false
     fields:
-      - name: wallpaper
-        label: Background picture (desktop only)
-        description: Fills the whole page behind the content. Large landscape images work best.
-        type: image
+      - name: items
+        label: Sketches
+        description: Reorder to change the order on the page. The first item shows first.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: title
+            label: Title
+            description: Also used in the image's link, so renaming changes its address.
+            type: string
+            required: true
+          - name: alt
+            label: Description for screen readers (optional, defaults to the title)
+            type: string
+          - name: hidden
+            label: Hide from the site
+            type: boolean
+            default: false
 
+  # --------------------------------------------------------------- Characters
+  - name: characters
+    label: Characters
+    type: file
+    path: src/content/characters/characters.json
+    format: json
+    operations: false
+    fields:
+      - name: items
+        label: Characters
+        description: 1st, 3rd, 5th... show the picture on the left; 2nd, 4th... on the right.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: image
+            label: Picture
+            type: image
+            required: true
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
+          - name: description
+            label: Description
+            description: Leave an empty line between paragraphs.
+            type: text
+          - name: alt
+            label: Picture description for screen readers (optional, defaults to the name)
+            type: string
+          - name: hidden
+            label: Hide from the site
+            type: boolean
+            default: false
+
+  # ---------------------------------------------------------- About + Contact
   - name: contact
     label: About + Contact page
     type: file
@@ -62,7 +129,7 @@ content:
     fields:
       - name: portrait
         label: Portrait
-        description: Shown next to the About text. Portrait (vertical) images work best.
+        description: Shown next to the About text. Vertical images work best.
         type: image
       - name: aboutHeading
         label: About heading
@@ -80,4 +147,89 @@ content:
         default: "Inquiries:"
       - name: inquiriesIntro
         label: Text above the contact form
+        type: text
+
+  # ------------------------------------------------------------ Site settings
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/content/settings/site.json
+    format: json
+    operations: false
+    fields:
+      - name: artistName
+        label: Artist name
+        description: Shown as the big title and in browser tabs.
+        type: string
+        required: true
+      - name: wallpaper
+        label: Background picture (desktop only)
+        description: Fills the whole page behind the content. Large landscape images work best.
+        type: image
+      - name: backgroundColor
+        label: Background color while the picture loads
+        description: Hex color like #8c8378. Pick something close to the picture's overall tone.
+        type: string
+      - name: panelColor
+        label: Text panel color (optional)
+        description: Leave empty to use an automatic near-white matched to the background picture. Or a hex color like #f7f4ef.
+        type: string
+      - name: headerStyle
+        label: Header background
+        type: select
+        options:
+          values:
+            - { value: glass, label: "Frosted glass (default)" }
+            - { value: solid, label: "Solid white" }
+            - { value: none, label: "None (transparent)" }
+      - name: lightboxBackground
+        label: Image viewer background color
+        description: Hex color, default #ffffff.
+        type: string
+      - name: navLabels
+        label: Menu labels
+        type: object
+        fields:
+          - { name: illustration, label: Illustration, type: string, required: true }
+          - { name: characters, label: Characters, type: string, required: true }
+          - { name: sketches, label: Sketch & Practice, type: string, required: true }
+          - { name: story, label: Story, type: string, required: true }
+          - { name: shop, label: Shop, type: string, required: true }
+          - { name: project, label: Project, type: string, required: true }
+          - { name: contact, label: About + Contact, type: string, required: true }
+      - name: socials
+        label: Social links
+        description: Shown as icons at the top right, in this order.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.platform}"
+        fields:
+          - name: platform
+            label: Platform
+            type: select
+            required: true
+            options:
+              values:
+                - { value: x, label: X / Twitter }
+                - { value: bluesky, label: Bluesky }
+                - { value: instagram, label: Instagram }
+                - { value: furaffinity, label: Fur Affinity }
+                - { value: tumblr, label: Tumblr }
+                - { value: kofi, label: Ko-fi }
+                - { value: patreon, label: Patreon }
+                - { value: youtube, label: YouTube }
+                - { value: weibo, label: Weibo }
+                - { value: bilibili, label: Bilibili }
+                - { value: email, label: Email }
+                - { value: link, label: Other website }
+          - name: url
+            label: Link
+            description: Full address (https://...) or an email address for Email.
+            type: string
+            required: true
+      - name: seoDescription
+        label: Search engine description
+        description: One sentence shown under the site's name in Google results.
         type: text

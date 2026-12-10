@@ -1,0 +1,27 @@
+---
+/** Full gallery page body: masonry grid + desktop lightbox for one gallery section. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryGrid from './GalleryGrid.astro';
+import Lightbox from '../lightbox/Lightbox.astro';
+import { getSettings } from '../../lib/settings';
+import { getPieces, type GalleryKey } from '../../lib/content';
+import { toLightboxItems } from '../../lib/lightbox-data';
+
+interface Props {
+  gallery: GalleryKey;
+  /** Home page has no title suffix. */
+  isHome?: boolean;
+}
+
+const { gallery, isHome = false } = Astro.props;
+const settings = await getSettings();
+const pieces = await getPieces(gallery);
+const lightboxItems = await toLightboxItems(pieces);
+const label = settings.navLabels[gallery];
+---
+
+<BaseLayout title={isHome ? undefined : label} current={gallery}>
+  <h1 class="visually-hidden">{label}</h1>
+  <GalleryGrid pieces={pieces} emptyMessage="No artwork yet." />
+  <Lightbox items={lightboxItems} settings={settings} current={gallery} />
+</BaseLayout>

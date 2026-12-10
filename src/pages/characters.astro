@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Panel from '../components/layout/Panel.astro';
+import CharacterRow from '../components/characters/CharacterRow.astro';
+import Lightbox from '../components/lightbox/Lightbox.astro';
+import { getSettings } from '../lib/settings';
+import { getCharacters } from '../lib/content';
+import { toLightboxItems } from '../lib/lightbox-data';
+
+const settings = await getSettings();
+const characters = await getCharacters();
+const lightboxItems = await toLightboxItems(characters);
+---
+
+<BaseLayout title={settings.navLabels.characters} current="characters">
+  <h1 class="visually-hidden">{settings.navLabels.characters}</h1>
+  <div class="characters">
+    {
+      characters.length === 0 ? (
+        <p class="characters__empty">No characters yet.</p>
+      ) : (
+        characters.map((character, index) => (
+          <Panel headerStyle={settings.headerStyle} width="wide" tone="paper">
+            <CharacterRow character={character} index={index} side={index % 2 === 0 ? 'left' : 'right'} />
+          </Panel>
+        ))
+      )
+    }
+  </div>
+  <Lightbox items={lightboxItems} settings={settings} current="characters" />
+</BaseLayout>
+
+<style>
+  .characters {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-4) var(--space-8);
+  }
+
+  .characters__empty {
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 769px) {
+    .characters {
+      gap: var(--space-7);
+    }
+  }
+</style>
