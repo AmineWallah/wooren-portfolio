@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "title": "Story A",
+      "description": "Placeholder story. Its cover is page 1 unless a separate cover is set.",
+      "pages": [
+        {
+          "image": "../../assets/uploads/placeholder-story-a-page-1.jpg"
+        },
+        {
+          "image": "../../assets/uploads/placeholder-story-a-page-2.jpg"
+        },
+        {
+          "image": "../../assets/uploads/placeholder-story-a-page-3.jpg"
+        },
+        {
+          "image": "../../assets/uploads/placeholder-story-a-page-4.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Story B",
+      "description": "Second placeholder story with three pages.",
+      "pages": [
+        {
+          "image": "../../assets/uploads/placeholder-story-b-page-1.jpg"
+        },
+        {
+          "image": "../../assets/uploads/placeholder-story-b-page-2.jpg"
+        },
+        {
+          "image": "../../assets/uploads/placeholder-story-b-page-3.jpg"
+        }
+      ]
+    }
+  ]
+}

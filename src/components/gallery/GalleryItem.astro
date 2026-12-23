@@ -12,14 +12,16 @@ interface Props {
 }
 
 const { piece, index, eager } = Astro.props;
-const fullSrc = await buildFullImage(piece.image);
+const href = piece.href ?? (await buildFullImage(piece.image));
 ---
 
 <a
   class="gallery-item"
-  href={fullSrc}
+  href={href}
   id={piece.slug}
-  data-lightbox-index={index}
+  data-lightbox-group={piece.lightboxGroup ?? 'main'}
+  data-lightbox-index={piece.lightboxIndex ?? index}
+  data-lightbox-mobile={piece.href ? 'follow' : undefined}
   style={`--order: ${index}`}
   aria-label={piece.title}
 >

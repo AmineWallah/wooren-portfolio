@@ -1,0 +1,27 @@
+---
+/**
+ * Story tab: one cover per story, same grid as the other galleries.
+ * Desktop: a cover opens that story's own pages in the lightbox (filmstrip = its pages).
+ * Mobile: a cover links to the story's page, where the pages are stacked for reading.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryGrid from '../../components/gallery/GalleryGrid.astro';
+import Lightbox from '../../components/lightbox/Lightbox.astro';
+import { getSettings } from '../../lib/settings';
+import { getStories } from '../../lib/content';
+import { toLightboxItems } from '../../lib/lightbox-data';
+import { withBase } from '../../config/site';
+
+const settings = await getSettings();
+const stories = await getStories();
+const covers = stories.map((story) => ({ ...story.cover, href: withBase(`/story/${story.slug}/`) }));
+const viewers = await Promise.all(
+  stories.map(async (story) => ({ group: story.slug, items: await toLightboxItems(story.pages) })),
+);
+---
+
+<BaseLayout title={settings.navLabels.story} current="story">
+  <h1 class="visually-hidden">{settings.navLabels.story}</h1>
+  <GalleryGrid pieces={covers} emptyMessage="No stories yet." />
+  {viewers.map(({ group, items }) => <Lightbox items={items} settings={settings} current="story" group={group} />)}
+</BaseLayout>

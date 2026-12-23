@@ -90,7 +90,7 @@ content:
     fields:
       - name: items
         label: Characters
-        description: 1st, 3rd, 5th... show the picture on the left; 2nd, 4th... on the right.
+        description: Reorder to change the order on the page. The first item shows first.
         type: object
         list:
           collapsible:
@@ -103,18 +103,59 @@ content:
             required: true
           - name: name
             label: Name
+            description: Also used in the image's link, so renaming changes its address.
             type: string
             required: true
-          - name: subtitle
-            label: Subtitle (optional)
-            type: string
-          - name: description
-            label: Description
-            description: Leave an empty line between paragraphs.
-            type: text
           - name: alt
-            label: Picture description for screen readers (optional, defaults to the name)
+            label: Description for screen readers (optional, defaults to the name)
             type: string
+          - name: hidden
+            label: Hide from the site
+            type: boolean
+            default: false
+
+  # -------------------------------------------------------------------- Story
+  - name: stories
+    label: Story
+    type: file
+    path: src/content/stories/stories.json
+    format: json
+    operations: false
+    fields:
+      - name: items
+        label: Stories
+        description: Each story shows as one cover in the Story tab. Clicking it opens that story's pages.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            label: Title
+            description: Also used in the story's link, so renaming changes its address.
+            type: string
+            required: true
+          - name: cover
+            label: Cover (optional)
+            description: Leave empty to use page 1 as the cover.
+            type: image
+          - name: description
+            label: Short description (optional)
+            type: text
+          - name: pages
+            label: Pages
+            description: In reading order. Reorder to change the order.
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Page
+                type: image
+                required: true
+              - name: alt
+                label: Description for screen readers (optional)
+                type: string
           - name: hidden
             label: Hide from the site
             type: boolean

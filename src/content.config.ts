@@ -105,4 +105,26 @@ const characters = defineCollection({
     }),
 });
 
-export const collections = { settings, galleries, pages, characters };
+/**
+ * Stories: src/content/stories/stories.json (entry id "stories").
+ * Each story has an ordered list of pages; the cover defaults to page 1.
+ */
+const stories = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/stories' }),
+  schema: ({ image }) =>
+    z.object({
+      items: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            cover: image().optional(),
+            description: z.string().optional(),
+            pages: z.array(z.object({ image: image(), alt: z.string().optional() })).default([]),
+            hidden: z.boolean().optional(),
+          }),
+        )
+        .default([]),
+    }),
+});
+
+export const collections = { settings, galleries, pages, characters, stories };

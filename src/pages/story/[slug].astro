@@ -1,0 +1,52 @@
+---
+/** One story's pages in reading order (gallery format). On mobile this is the reader. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Panel from '../../components/layout/Panel.astro';
+import GalleryGrid from '../../components/gallery/GalleryGrid.astro';
+import Lightbox from '../../components/lightbox/Lightbox.astro';
+import { getSettings } from '../../lib/settings';
+import { getStories, type Story } from '../../lib/content';
+import { toLightboxItems } from '../../lib/lightbox-data';
+
+export async function getStaticPaths() {
+  const stories = await getStories();
+  return stories.map((story) => ({ params: { slug: story.slug }, props: { story } }));
+}
+
+interface Props {
+  story: Story;
+}
+
+const { story } = Astro.props;
+const settings = await getSettings();
+const items = await toLightboxItems(story.pages);
+---
+
+<BaseLayout title={story.title} description={story.description} current="story">
+  <div class="story-intro">
+    <Panel headerStyle={settings.headerStyle} tone="paper">
+      <h1 class="story-intro__title">{story.title}</h1>
+      {story.description && <p class="story-intro__text">{story.description}</p>}
+    </Panel>
+  </div>
+  <GalleryGrid pieces={story.pages} emptyMessage="This story has no pages yet." />
+  <Lightbox items={items} settings={settings} current="story" group={story.slug} />
+</BaseLayout>
+
+<style>
+  .story-intro {
+    padding-top: var(--space-4);
+    text-align: center;
+  }
+
+  .story-intro__title {
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .story-intro__text {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+  }
+</style>
