@@ -3,8 +3,8 @@
  * https://aminewallah.github.io/wooren-portfolio/, so every URL needs the base path.
  * After the domain is set up: SITE_URL = 'https://<domain>', BASE_PATH = '/', and add public/CNAME.
  */
-export const SITE_URL = 'https://aminewallah.github.io';
-export const BASE_PATH = '/wooren-portfolio/';
+export const SITE_URL = 'https://wooren.art';
+export const BASE_PATH = '/';
 
 /** Single layout breakpoint. CSS uses the literal `@media (min-width: 769px)`. */
 export const DESKTOP_MIN_WIDTH = 769;
