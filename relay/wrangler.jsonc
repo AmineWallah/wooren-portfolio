@@ -9,7 +9,7 @@
   "vars": {
     // Comma-separated site origins allowed to call the relay (no trailing slash).
     // Add the custom domain here once it exists.
-    "ALLOWED_ORIGINS": "https://aminewallah.github.io,http://localhost:4321",
+    "ALLOWED_ORIGINS": "https://wooren.art,https://www.wooren.art,https://aminewallah.github.io,http://localhost:4321",
     // Seconds one visitor must wait between messages (2 hours).
     "RATE_LIMIT_SECONDS": "7200"
   },
