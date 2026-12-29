@@ -1,0 +1,79 @@
+---
+/**
+ * Simple centered message page: used for sections that aren't ready yet ("WIP")
+ * and for the 404 page. Same header, wallpaper and paper panel as the rest of the site.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Panel from '../layout/Panel.astro';
+import { getSettings } from '../../lib/settings';
+import { withBase } from '../../config/site';
+import type { SectionKey } from '../../config/sections';
+
+interface Props {
+  /** Small label above the heading, e.g. "Work in progress". */
+  kicker: string;
+  heading: string;
+  message: string;
+  current: SectionKey | null;
+  pageTitle: string;
+}
+
+const { kicker, heading, message, current, pageTitle } = Astro.props;
+const settings = await getSettings();
+---
+
+<BaseLayout title={pageTitle} current={current}>
+  <div class="notice">
+    <Panel headerStyle={settings.headerStyle} tone="paper">
+      <p class="notice__kicker">{kicker}</p>
+      <h1 class="notice__heading">{heading}</h1>
+      <p class="notice__message">{message}</p>
+      <a class="notice__link" href={withBase('/')}>Back to {settings.navLabels.illustration}</a>
+    </Panel>
+  </div>
+</BaseLayout>
+
+<style>
+  .notice {
+    padding-block: var(--space-8);
+    text-align: center;
+  }
+
+  .notice__kicker {
+    font-size: var(--text-sm);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .notice__heading {
+    margin-top: var(--space-2);
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.2;
+  }
+
+  .notice__message {
+    margin: var(--space-4) auto 0;
+    max-width: 30rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .notice__link {
+    display: inline-block;
+    margin-top: var(--space-6);
+    padding-bottom: 2px;
+    border-bottom: 1px solid currentColor;
+    text-decoration: none;
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+  }
+
+  @media (min-width: 769px) {
+    .notice {
+      padding-block: var(--space-8) calc(var(--space-8) * 2);
+    }
+  }
+</style>

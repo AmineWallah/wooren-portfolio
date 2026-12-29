@@ -1,0 +1,24 @@
+---
+/** Placeholder for a section that isn't ready yet. Replace the route file when the section is built. */
+import NoticePage from './NoticePage.astro';
+import { getSettings } from '../../lib/settings';
+import type { SectionKey } from '../../config/sections';
+
+interface Props {
+  section: SectionKey;
+}
+
+const DEFAULT_MESSAGE = 'This section is still being worked on. Check back soon!';
+
+const { section } = Astro.props;
+const settings = await getSettings();
+const label = settings.navLabels[section];
+---
+
+<NoticePage
+  kicker="Work in progress"
+  heading={label}
+  message={settings.wipMessage.trim() || DEFAULT_MESSAGE}
+  current={section}
+  pageTitle={label}
+/>

@@ -40,6 +40,8 @@ const settings = defineCollection({
         )
         .default([]),
       seoDescription: z.string().default(''),
+      /** Text on sections that aren't ready yet (Shop, Project). */
+      wipMessage: z.string().catch('').default(''),
       shareImage: image().optional(),
       showCredit: z.boolean().default(true),
     }),

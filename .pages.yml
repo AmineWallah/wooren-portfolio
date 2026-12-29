@@ -274,3 +274,7 @@ content:
         label: Search engine description
         description: One sentence shown under the site's name in Google results.
         type: text
+      - name: wipMessage
+        label: Message on unfinished sections (Shop, Project)
+        description: Leave empty for "This section is still being worked on. Check back soon!"
+        type: text
